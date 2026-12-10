@@ -15,18 +15,19 @@ export default function LessonsPage() {
 async function LessonsTable() {
     await connection()
     const supabase = await createClient()
-    const {data, error} = await supabase.from("lessons").select("*").order("starts_at")
+    const {data, error} = await supabase.from("lessons").select("*, lesson_participants(profiles(full_name))").order("starts_at")
     if (error) return <p>{error.message}</p>
 
     return <ul>
         {data?.map((lesson) => (
 
             <li key={lesson.id}>
-                {lesson.subject} - {new Date(lesson.starts_at).toLocaleString("ru-RU", {
+                {lesson.subject} - {lesson.starts_at
+                ? new Date(lesson.starts_at).toLocaleString("ru-RU", {
                 timeZone: "Europe/Warsaw",
                 dateStyle: "medium",
                 timeStyle: "short",
-            })}
+            })  : "время не назначено" }  — {lesson.lesson_participants.map((p) => p.profiles?.full_name).join(", ")}
 
 
             </li>
