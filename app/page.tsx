@@ -1,6 +1,7 @@
 import {createClient} from "@/utils/supabase/server";
 import {Logout} from "@/components/Logout"
 import { redirect } from "next/navigation"
+import Link from "next/link"
 
 export default async function Home(){
   const supabase = await createClient()
@@ -19,6 +20,7 @@ export default async function Home(){
 
   return <main>
     <h1>Твой айди: {userId}, твой профиль: {profile?.full_name}, {profile?.role} {error?.message} </h1>
+    <p><Link href="/lessons">Мои уроки</Link></p>
     <Logout />
   </main>
 
