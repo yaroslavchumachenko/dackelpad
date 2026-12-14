@@ -1,4 +1,5 @@
 import {createClient} from "@/utils/supabase/server";
+import Link from "next/link";
 import {connection} from "next/server";
 import {Suspense} from "react"
 
@@ -21,15 +22,14 @@ async function LessonsTable() {
     return <ul>
         {data?.map((lesson) => (
 
-            <li key={lesson.id}>
+            <li key={lesson.id}><Link href={'/lessons/' + lesson.id}>
                 {lesson.subject} - {lesson.starts_at
                 ? new Date(lesson.starts_at).toLocaleString("ru-RU", {
                 timeZone: "Europe/Warsaw",
                 dateStyle: "medium",
                 timeStyle: "short",
             })  : "время не назначено" }  — {lesson.lesson_participants.map((p) => p.profiles?.full_name).join(", ")}
-
-
+            </Link>
             </li>
 
         ))}
