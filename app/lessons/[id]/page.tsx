@@ -2,10 +2,12 @@ import {createClient} from "@/utils/supabase/server";
 import {Suspense} from "react";
 import {connection} from "next/server";
 import {notFound} from "next/navigation";
+import Link from "next/link";
 
 
 export default function LessonPage({params}: { params: Promise<{ id: string }> }) {
     return <main>
+        <Link href="/lessons">← Назад к урокам</Link>
         <h1> Урок </h1>
         <Suspense fallback={<p> Подождите, идет загрузка... </p>}>
             <LessonDetails params={params}/>
