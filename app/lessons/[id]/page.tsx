@@ -1,6 +1,7 @@
 import {createClient} from "@/utils/supabase/server";
 import {Suspense} from "react";
 import {connection} from "next/server";
+import {notFound} from "next/navigation";
 
 
 export default function LessonPage({params}: { params: Promise<{ id: string }> }) {
@@ -20,7 +21,9 @@ async function LessonDetails({params}: { params: Promise<{ id: string }> }) {
         data,
         error
     } = await supabase.from("lessons").select("*, lesson_participants(price, profiles(full_name, id))").eq("id", id).single()
-    if (error) return <p>{"Ошибка"}</p>
+    if (error || !data) {
+        notFound()
+    }
     return <div>
         <p>
 
