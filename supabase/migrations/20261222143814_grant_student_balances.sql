@@ -1,0 +1,1 @@
+grant select on student_balances to authenticated;

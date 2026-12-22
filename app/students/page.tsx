@@ -15,13 +15,15 @@ export default function StudentsPage() {
 async function StudentsTable(){
     await connection()
     const supabase = await createClient()
-    const {data, error} = await supabase.from("profiles").select("id, full_name").eq("role", "student").order("full_name")
+    const {data, error} = await supabase.from("student_balances")
+        .select("id, full_name, balance");
     if (error) return <p>{error.message}</p>
 
     return <ul>
         {data?.map((student) => (
             <li key={student.id}>
-                {student.full_name}
+                {student.full_name} -
+                Баланс: {student.balance}zł
             </li>
             ))}
     </ul>

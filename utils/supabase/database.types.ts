@@ -1,4 +1,4 @@
-﻿export type Json =
+export type Json =
   | string
   | number
   | boolean
@@ -116,6 +116,13 @@ export type Database = {
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "lesson_participants_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_balances"
+            referencedColumns: ["id"]
+          },
         ]
       }
       lessons: {
@@ -180,6 +187,13 @@ export type Database = {
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "payments_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_balances"
+            referencedColumns: ["id"]
+          },
         ]
       }
       profiles: {
@@ -206,7 +220,17 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      student_balances: {
+        Row: {
+          balance: number | null
+          charged_total: number | null
+          full_name: string | null
+          id: string | null
+          paid_total: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
       is_teacher: { Args: Record<PropertyKey, never>; Returns: boolean }
