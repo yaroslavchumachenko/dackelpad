@@ -21,6 +21,7 @@ export default async function Home(){
   return <main>
     <h1>Твой айди: {userId}, твой профиль: {profile?.full_name}, {profile?.role} {error?.message} </h1>
     <p><Link href="/lessons">Мои уроки</Link></p>
+    <p><Link href="/students">Ученики</Link></p>
     <Logout />
   </main>
 
