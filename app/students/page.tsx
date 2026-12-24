@@ -1,10 +1,12 @@
 import {Suspense} from "react"
 import {createClient} from "@/utils/supabase/server";
 import {connection} from "next/server";
+import Link from "next/link";
 
 export default function StudentsPage() {
 
     return <main>
+        <Link href="/">← На главную</Link>
         <h1> Страница Учеников</h1>
         <Suspense fallback={<p> Подождите, идет загрузка... </p>}>
             <StudentsTable/>

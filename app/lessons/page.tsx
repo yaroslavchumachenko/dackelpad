@@ -6,6 +6,7 @@ import {Suspense} from "react"
 export default function LessonsPage() {
 
     return <main>
+        <Link href="/">← На главную</Link>
         <h1> Страница уроков</h1>
         <Suspense fallback={<p> Подождите, идет загрузка... </p>}>
             <LessonsTable/>

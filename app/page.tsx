@@ -19,7 +19,8 @@ export default async function Home(){
       .single()
 
   return <main>
-    <h1>Твой айди: {userId}, твой профиль: {profile?.full_name}, {profile?.role} {error?.message} </h1>
+    <h1>Привет, {profile?.full_name || "друг"}!</h1>
+    {error && <p>{error.message}</p>}
     <p><Link href="/lessons">Мои уроки</Link></p>
     <p><Link href="/students">Ученики</Link></p>
     <Logout />
